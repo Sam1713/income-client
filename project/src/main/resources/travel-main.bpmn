@@ -1,0 +1,1093 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.omg.org/bpmn20" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" id="_VzOBENgoEfC3ZfmXilRbVA" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
+  <bpmn2:itemDefinition id="_getSingleEmailUrlItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_messageIdBodyItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_getSingleEmailResponseItem" structureRef="Object"/>
+  <bpmn2:itemDefinition id="_emailClassificationUrlItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_emailClassificationBodyItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_emailClassificationResponseItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_updateCaseDataUrlItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_updateCaseDataBodyItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_updateCaseDataResponseItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_tokenUrlItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_tokenBodyItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_tokenHeadersItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_tokenResponseItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_tokenItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_updateCaseDataHeadersItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_ErrorMessageItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_ErrorItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="_isErrorItem" structureRef="Boolean"/>
+  <bpmn2:itemDefinition id="_cidItem" structureRef="Integer"/>
+  <bpmn2:itemDefinition id="_classificationSpecificValItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_HandleResponseErrorsInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_MethodInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_UrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ContentDataInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_HeadersInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_AuthTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_AcceptCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_AcceptHeaderInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_AuthUrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ConnectTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_PasswordInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ReadTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ResultClassInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_UsernameInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_RetryOnErrorInputXItem" structureRef="Integer"/>
+  <bpmn2:itemDefinition id="__AA18874C-4E3B-452B-953A-50BD625544E0_ResultOutputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentDataInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_UrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_MethodInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_HeadersInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptHeaderInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthUrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ConnectTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_HandleResponseErrorsInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_PasswordInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ReadTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultClassInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_UsernameInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_RetryOnErrorInputXItem" structureRef="Integer"/>
+  <bpmn2:itemDefinition id="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultOutputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HandleResponseErrorsInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_MethodInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentDataInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptHeaderInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthUrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ConnectTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HeadersInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_PasswordInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ReadTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UsernameInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_RetryOnErrorInputXItem" structureRef="Integer"/>
+  <bpmn2:itemDefinition id="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ResultOutputXItem" structureRef="Object"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_MethodInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_UrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ContentDataInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_HandleResponseErrorsInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptHeaderInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_AuthTypeInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_AuthUrlInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ConnectTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeCharsetInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_HeadersInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_PasswordInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ReadTimeoutInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ResultClassInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_UsernameInputXItem" structureRef="String"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_RetryOnErrorInputXItem" structureRef="Integer"/>
+  <bpmn2:itemDefinition id="__AF79C025-0298-4215-86AD-BE373ECAF35C_ResultOutputXItem" structureRef="String"/>
+  <bpmn2:process id="Travel-Claims-POC.travel-main" drools:packageName="org.jbpm" drools:version="1.0" drools:adHoc="false" name="travel-main" isExecutable="true" processType="Public">
+    <bpmn2:property id="getSingleEmailUrl" itemSubjectRef="_getSingleEmailUrlItem" name="getSingleEmailUrl"/>
+    <bpmn2:property id="messageIdBody" itemSubjectRef="_messageIdBodyItem" name="messageIdBody"/>
+    <bpmn2:property id="getSingleEmailResponse" itemSubjectRef="_getSingleEmailResponseItem" name="getSingleEmailResponse"/>
+    <bpmn2:property id="emailClassificationUrl" itemSubjectRef="_emailClassificationUrlItem" name="emailClassificationUrl"/>
+    <bpmn2:property id="emailClassificationBody" itemSubjectRef="_emailClassificationBodyItem" name="emailClassificationBody"/>
+    <bpmn2:property id="emailClassificationResponse" itemSubjectRef="_emailClassificationResponseItem" name="emailClassificationResponse"/>
+    <bpmn2:property id="updateCaseDataUrl" itemSubjectRef="_updateCaseDataUrlItem" name="updateCaseDataUrl"/>
+    <bpmn2:property id="updateCaseDataBody" itemSubjectRef="_updateCaseDataBodyItem" name="updateCaseDataBody"/>
+    <bpmn2:property id="updateCaseDataResponse" itemSubjectRef="_updateCaseDataResponseItem" name="updateCaseDataResponse"/>
+    <bpmn2:property id="tokenUrl" itemSubjectRef="_tokenUrlItem" name="tokenUrl"/>
+    <bpmn2:property id="tokenBody" itemSubjectRef="_tokenBodyItem" name="tokenBody"/>
+    <bpmn2:property id="tokenHeaders" itemSubjectRef="_tokenHeadersItem" name="tokenHeaders"/>
+    <bpmn2:property id="tokenResponse" itemSubjectRef="_tokenResponseItem" name="tokenResponse"/>
+    <bpmn2:property id="token" itemSubjectRef="_tokenItem" name="token"/>
+    <bpmn2:property id="updateCaseDataHeaders" itemSubjectRef="_updateCaseDataHeadersItem" name="updateCaseDataHeaders"/>
+    <bpmn2:property id="ErrorMessage" itemSubjectRef="_ErrorMessageItem" name="ErrorMessage"/>
+    <bpmn2:property id="Error" itemSubjectRef="_ErrorItem" name="Error"/>
+    <bpmn2:property id="isError" itemSubjectRef="_isErrorItem" name="isError"/>
+    <bpmn2:property id="cid" itemSubjectRef="_cidItem" name="cid"/>
+    <bpmn2:property id="classificationSpecificVal" itemSubjectRef="_classificationSpecificValItem" name="classificationSpecificVal"/>
+    <bpmn2:sequenceFlow id="_FEF31003-77E2-4AA0-86AA-2E00D1175F4B" sourceRef="_E4BED2A1-85F3-42B5-82C9-37E42C227464" targetRef="_75D5C893-47FA-411E-81D2-E51510022CC3">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.source">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="isAutoConnection.target">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_83106C90-BC17-44F2-B327-B046E159FF15" sourceRef="_926178FD-C1A1-4231-8276-092A5D052086" targetRef="_C6F0276D-171D-498E-B5C1-7FFACDDBF239">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.target">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:conditionExpression xsi:type="bpmn2:tFormalExpression" id="_VzOBEdgoEfC3ZfmXilRbVA" language="http://www.java.com/java"><![CDATA[return KieFunctions.equalsTo(classificationSpecificVal, "Enquiry");]]></bpmn2:conditionExpression>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_71261340-3C5B-416F-9FDB-9DD34DF37556" sourceRef="_926178FD-C1A1-4231-8276-092A5D052086" targetRef="_E4BED2A1-85F3-42B5-82C9-37E42C227464">
+      <bpmn2:conditionExpression xsi:type="bpmn2:tFormalExpression" id="_VzOBEtgoEfC3ZfmXilRbVA" language="http://www.java.com/java"><![CDATA[return KieFunctions.equalsTo(classificationSpecificVal, "Others");]]></bpmn2:conditionExpression>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_28306E2A-C329-433C-AB8E-3F7CE7DCB61A" sourceRef="_AF79C025-0298-4215-86AD-BE373ECAF35C" targetRef="_926178FD-C1A1-4231-8276-092A5D052086"/>
+    <bpmn2:sequenceFlow id="_9A9A23B9-09E7-4F69-A181-BF8059074E1E" sourceRef="_1395E4C8-BB93-435E-9AD1-24DCA36DEBB7" targetRef="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D"/>
+    <bpmn2:sequenceFlow id="_A5004D3A-3A9C-4DC5-B5C5-C68923EC479C" sourceRef="_E9FF628A-BA77-41B6-ADEC-1FB921A51436" targetRef="_AF79C025-0298-4215-86AD-BE373ECAF35C">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.target">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_CEB45200-EDC9-4793-B16E-AAF56482763E" sourceRef="_41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78" targetRef="_1395E4C8-BB93-435E-9AD1-24DCA36DEBB7">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.source">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="isAutoConnection.target">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_7BE49646-3624-4B7B-9420-B8C2240417FB" sourceRef="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D" targetRef="_B4188750-B82A-4EAF-9A29-AF44286CFBFE">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.source">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_5D595E6D-5FE6-4659-871E-0A54C3B256D3" sourceRef="_C6F0276D-171D-498E-B5C1-7FFACDDBF239" targetRef="_3E8C7BE5-4530-4D97-B188-B494A7A17A12">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.source">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="isAutoConnection.target">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_5D7F9FDA-8340-4D36-B567-36E075329C0B" sourceRef="_C10C1865-47B8-429A-B41D-CF398A2B9076" targetRef="_4B59C816-9BA4-45FA-98A0-8CECA200B52C">
+      <bpmn2:extensionElements>
+        <drools:metaData name="isAutoConnection.source">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="isAutoConnection.target">
+          <drools:metaValue><![CDATA[true]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_8F8BEE37-29B4-4AD1-B55F-E985724B2EBD" sourceRef="_926178FD-C1A1-4231-8276-092A5D052086" targetRef="_C10C1865-47B8-429A-B41D-CF398A2B9076">
+      <bpmn2:conditionExpression xsi:type="bpmn2:tFormalExpression" id="_VzOBE9goEfC3ZfmXilRbVA" language="http://www.java.com/java"><![CDATA[return KieFunctions.equalsTo(classificationSpecificVal, "New Claim");]]></bpmn2:conditionExpression>
+    </bpmn2:sequenceFlow>
+    <bpmn2:sequenceFlow id="_528B44A7-7FD0-48C4-BC64-1DBCB2B650F8" sourceRef="_AA18874C-4E3B-452B-953A-50BD625544E0" targetRef="_E9FF628A-BA77-41B6-ADEC-1FB921A51436"/>
+    <bpmn2:sequenceFlow id="_CB00741F-6AE9-493E-92A6-4A42DBF1302B" sourceRef="_B4188750-B82A-4EAF-9A29-AF44286CFBFE" targetRef="_AA18874C-4E3B-452B-953A-50BD625544E0"/>
+    <bpmn2:sequenceFlow id="_01A6CF79-D8D7-4B0C-9770-E189680A5A40" sourceRef="_842F3D33-BA56-447B-96B6-3E7A2F5B496E" targetRef="_41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78"/>
+    <bpmn2:callActivity id="_E4BED2A1-85F3-42B5-82C9-37E42C227464" drools:independent="false" drools:waitForCompletion="true" name="Others Sub-process" calledElement="Travel-Claims-POC.others-subprocess">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Others Sub-process]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="customAbortParent">
+          <drools:metaValue><![CDATA[false]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_71261340-3C5B-416F-9FDB-9DD34DF37556</bpmn2:incoming>
+      <bpmn2:outgoing>_FEF31003-77E2-4AA0-86AA-2E00D1175F4B</bpmn2:outgoing>
+    </bpmn2:callActivity>
+    <bpmn2:intermediateCatchEvent id="_1395E4C8-BB93-435E-9AD1-24DCA36DEBB7">
+      <bpmn2:incoming>_CEB45200-EDC9-4793-B16E-AAF56482763E</bpmn2:incoming>
+      <bpmn2:outgoing>_9A9A23B9-09E7-4F69-A181-BF8059074E1E</bpmn2:outgoing>
+      <bpmn2:timerEventDefinition id="_VzOBFNgoEfC3ZfmXilRbVA">
+        <bpmn2:timeDuration xsi:type="bpmn2:tFormalExpression" id="_VzOBFdgoEfC3ZfmXilRbVA">PT2S</bpmn2:timeDuration>
+      </bpmn2:timerEventDefinition>
+    </bpmn2:intermediateCatchEvent>
+    <bpmn2:endEvent id="_75D5C893-47FA-411E-81D2-E51510022CC3">
+      <bpmn2:incoming>_FEF31003-77E2-4AA0-86AA-2E00D1175F4B</bpmn2:incoming>
+    </bpmn2:endEvent>
+    <bpmn2:callActivity id="_C6F0276D-171D-498E-B5C1-7FFACDDBF239" drools:independent="false" drools:waitForCompletion="true" name="Enquiry Sub-process" calledElement="Travel-Claims-POC.enquiry-subprocess">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Enquiry Sub-process]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="customAbortParent">
+          <drools:metaValue><![CDATA[false]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_83106C90-BC17-44F2-B327-B046E159FF15</bpmn2:incoming>
+      <bpmn2:outgoing>_5D595E6D-5FE6-4659-871E-0A54C3B256D3</bpmn2:outgoing>
+    </bpmn2:callActivity>
+    <bpmn2:exclusiveGateway id="_926178FD-C1A1-4231-8276-092A5D052086" gatewayDirection="Diverging">
+      <bpmn2:incoming>_28306E2A-C329-433C-AB8E-3F7CE7DCB61A</bpmn2:incoming>
+      <bpmn2:outgoing>_8F8BEE37-29B4-4AD1-B55F-E985724B2EBD</bpmn2:outgoing>
+      <bpmn2:outgoing>_71261340-3C5B-416F-9FDB-9DD34DF37556</bpmn2:outgoing>
+      <bpmn2:outgoing>_83106C90-BC17-44F2-B327-B046E159FF15</bpmn2:outgoing>
+    </bpmn2:exclusiveGateway>
+    <bpmn2:task id="_AF79C025-0298-4215-86AD-BE373ECAF35C" drools:taskName="Rest" name="Rest - email
+Classification">
+      <bpmn2:documentation id="_VzOBFtgoEfC3ZfmXilRbVA"><![CDATA[jbpm-workitems-rest/index.html]]></bpmn2:documentation>
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rest - email
+Classification]]></drools:metaValue>
+        </drools:metaData>
+        <drools:onExit-script scriptFormat="http://www.java.com/java">
+          <drools:script><![CDATA[
+// java.util.Map<String,Object> data = (java.util.HashMap)kcontext.getVariable("emailClassificationResponse");
+// kcontext.setVariable("classificationSpecific",data.get("classification"));
+String json = (String) kcontext.getVariable("emailClassificationResponse");
+
+com.fasterxml.jackson.databind.ObjectMapper mapper = 
+    new com.fasterxml.jackson.databind.ObjectMapper();
+
+java.util.Map<String, Object> data = 
+    mapper.readValue(json, java.util.Map.class);
+
+kcontext.setVariable("classificationSpecificVal", data.get("classification"));
+]]></drools:script>
+        </drools:onExit-script>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_A5004D3A-3A9C-4DC5-B5C5-C68923EC479C</bpmn2:incoming>
+      <bpmn2:outgoing>_28306E2A-C329-433C-AB8E-3F7CE7DCB61A</bpmn2:outgoing>
+      <bpmn2:ioSpecification id="_VzOBF9goEfC3ZfmXilRbVA">
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeInputXItem" name="ContentType"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_MethodInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_MethodInputXItem" name="Method"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_UrlInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_UrlInputXItem" name="Url"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentDataInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ContentDataInputXItem" name="ContentData"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_HandleResponseErrorsInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_HandleResponseErrorsInputXItem" name="HandleResponseErrors"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptCharsetInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptCharsetInputXItem" name="AcceptCharset"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptHeaderInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptHeaderInputXItem" name="AcceptHeader"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_AuthTypeInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_AuthTypeInputXItem" name="AuthType"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_AuthUrlInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_AuthUrlInputXItem" name="AuthUrl"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ConnectTimeoutInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ConnectTimeoutInputXItem" name="ConnectTimeout"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeCharsetInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeCharsetInputXItem" name="ContentTypeCharset"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_HeadersInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_HeadersInputXItem" name="Headers"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_PasswordInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_PasswordInputXItem" name="Password"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ReadTimeoutInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ReadTimeoutInputXItem" name="ReadTimeout"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ResultClassInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ResultClassInputXItem" name="ResultClass"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_UsernameInputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_UsernameInputXItem" name="Username"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_RetryOnErrorInputX" drools:dtype="Integer" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_RetryOnErrorInputXItem" name="RetryOnError"/>
+        <bpmn2:dataInput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_TaskNameInputX" drools:dtype="Object" name="TaskName"/>
+        <bpmn2:dataOutput id="_AF79C025-0298-4215-86AD-BE373ECAF35C_ResultOutputX" drools:dtype="String" itemSubjectRef="__AF79C025-0298-4215-86AD-BE373ECAF35C_ResultOutputXItem" name="Result"/>
+        <bpmn2:inputSet id="_VzOBGNgoEfC3ZfmXilRbVA">
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_MethodInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_UrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentDataInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_HandleResponseErrorsInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_AcceptHeaderInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_AuthTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_AuthUrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ConnectTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_HeadersInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_PasswordInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ReadTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ResultClassInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_UsernameInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_RetryOnErrorInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_TaskNameInputX</bpmn2:dataInputRefs>
+        </bpmn2:inputSet>
+        <bpmn2:outputSet id="_VzOBGdgoEfC3ZfmXilRbVA">
+          <bpmn2:dataOutputRefs>_AF79C025-0298-4215-86AD-BE373ECAF35C_ResultOutputX</bpmn2:dataOutputRefs>
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:dataInputAssociation id="_VzOBGtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBG9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBHNgoEfC3ZfmXilRbVA"><![CDATA[application/json]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBHdgoEfC3ZfmXilRbVA">_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentTypeInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBHtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_MethodInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBH9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBINgoEfC3ZfmXilRbVA"><![CDATA[POST]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBIdgoEfC3ZfmXilRbVA">_AF79C025-0298-4215-86AD-BE373ECAF35C_MethodInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBItgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>emailClassificationUrl</bpmn2:sourceRef>
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_UrlInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBI9goEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>emailClassificationBody</bpmn2:sourceRef>
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_ContentDataInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBJNgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_HandleResponseErrorsInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBJdgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBJtgoEfC3ZfmXilRbVA"><![CDATA[true]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBJ9goEfC3ZfmXilRbVA">_AF79C025-0298-4215-86AD-BE373ECAF35C_HandleResponseErrorsInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBKNgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_RetryOnErrorInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBKdgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBKtgoEfC3ZfmXilRbVA"><![CDATA[3]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBK9goEfC3ZfmXilRbVA">_AF79C025-0298-4215-86AD-BE373ECAF35C_RetryOnErrorInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBLNgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_TaskNameInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBLdgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBLtgoEfC3ZfmXilRbVA"><![CDATA[Rest]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBL9goEfC3ZfmXilRbVA">_AF79C025-0298-4215-86AD-BE373ECAF35C_TaskNameInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataOutputAssociation id="_VzOBMNgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>_AF79C025-0298-4215-86AD-BE373ECAF35C_ResultOutputX</bpmn2:sourceRef>
+        <bpmn2:targetRef>emailClassificationResponse</bpmn2:targetRef>
+      </bpmn2:dataOutputAssociation>
+    </bpmn2:task>
+    <bpmn2:task id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D" drools:taskName="Rest" name="Rest - getSingleEmail">
+      <bpmn2:documentation id="_VzOBMdgoEfC3ZfmXilRbVA"><![CDATA[jbpm-workitems-rest/index.html]]></bpmn2:documentation>
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rest - getSingleEmail]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_9A9A23B9-09E7-4F69-A181-BF8059074E1E</bpmn2:incoming>
+      <bpmn2:outgoing>_7BE49646-3624-4B7B-9420-B8C2240417FB</bpmn2:outgoing>
+      <bpmn2:ioSpecification id="_VzOBMtgoEfC3ZfmXilRbVA">
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeInputXItem" name="ContentType"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HandleResponseErrorsInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HandleResponseErrorsInputXItem" name="HandleResponseErrors"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_MethodInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_MethodInputXItem" name="Method"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UrlInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UrlInputXItem" name="Url"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentDataInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentDataInputXItem" name="ContentData"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptCharsetInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptCharsetInputXItem" name="AcceptCharset"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptHeaderInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptHeaderInputXItem" name="AcceptHeader"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthTypeInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthTypeInputXItem" name="AuthType"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthUrlInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthUrlInputXItem" name="AuthUrl"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ConnectTimeoutInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ConnectTimeoutInputXItem" name="ConnectTimeout"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeCharsetInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeCharsetInputXItem" name="ContentTypeCharset"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HeadersInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HeadersInputXItem" name="Headers"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_PasswordInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_PasswordInputXItem" name="Password"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ReadTimeoutInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ReadTimeoutInputXItem" name="ReadTimeout"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UsernameInputX" drools:dtype="String" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UsernameInputXItem" name="Username"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_RetryOnErrorInputX" drools:dtype="Integer" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_RetryOnErrorInputXItem" name="RetryOnError"/>
+        <bpmn2:dataInput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_TaskNameInputX" drools:dtype="Object" name="TaskName"/>
+        <bpmn2:dataOutput id="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ResultOutputX" drools:dtype="Object" itemSubjectRef="__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ResultOutputXItem" name="Result"/>
+        <bpmn2:inputSet id="_VzOBM9goEfC3ZfmXilRbVA">
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HandleResponseErrorsInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_MethodInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentDataInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AcceptHeaderInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_AuthUrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ConnectTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HeadersInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_PasswordInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ReadTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UsernameInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_RetryOnErrorInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_TaskNameInputX</bpmn2:dataInputRefs>
+        </bpmn2:inputSet>
+        <bpmn2:outputSet id="_VzOBNNgoEfC3ZfmXilRbVA">
+          <bpmn2:dataOutputRefs>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ResultOutputX</bpmn2:dataOutputRefs>
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:dataInputAssociation id="_VzOBNdgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBNtgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBN9goEfC3ZfmXilRbVA"><![CDATA[application/json]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBONgoEfC3ZfmXilRbVA">_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentTypeInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBOdgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HandleResponseErrorsInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBOtgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBO9goEfC3ZfmXilRbVA"><![CDATA[true]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBPNgoEfC3ZfmXilRbVA">_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_HandleResponseErrorsInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBPdgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_MethodInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBPtgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBP9goEfC3ZfmXilRbVA"><![CDATA[POST]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBQNgoEfC3ZfmXilRbVA">_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_MethodInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBQdgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>getSingleEmailUrl</bpmn2:sourceRef>
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_UrlInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBQtgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>messageIdBody</bpmn2:sourceRef>
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ContentDataInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBQ9goEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_RetryOnErrorInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBRNgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBRdgoEfC3ZfmXilRbVA"><![CDATA[3]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBRtgoEfC3ZfmXilRbVA">_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_RetryOnErrorInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBR9goEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_TaskNameInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBSNgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBSdgoEfC3ZfmXilRbVA"><![CDATA[Rest]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBStgoEfC3ZfmXilRbVA">_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_TaskNameInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataOutputAssociation id="_VzOBS9goEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_ResultOutputX</bpmn2:sourceRef>
+        <bpmn2:targetRef>getSingleEmailResponse</bpmn2:targetRef>
+      </bpmn2:dataOutputAssociation>
+    </bpmn2:task>
+    <bpmn2:scriptTask id="_E9FF628A-BA77-41B6-ADEC-1FB921A51436" name="caseid body" scriptFormat="http://www.java.com/java">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[caseid body]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_528B44A7-7FD0-48C4-BC64-1DBCB2B650F8</bpmn2:incoming>
+      <bpmn2:outgoing>_A5004D3A-3A9C-4DC5-B5C5-C68923EC479C</bpmn2:outgoing>
+      <bpmn2:script><![CDATA[//  String cidValue = (String) kcontext.getVariable("cid");
+
+org.json.JSONObject emailClassification = new org.json.JSONObject();
+
+// if (cidValue != null && !cidValue.trim().isEmpty()) {
+//     emailClassification.put("case_id", cidValue);
+// } else {
+//     emailClassification.put("case_id", "1463");
+// }
+emailClassification.put("cid", (Integer)kcontext.getVariable("cid"));
+kcontext.setVariable("emailClassificationBody", emailClassification.toString());
+kcontext.setVariable("emailClassificationUrl",
+    "https://income-travel-claim.neutrinos-apps.com/income-integration-api/email/classification"
+);
+
+]]></bpmn2:script>
+    </bpmn2:scriptTask>
+    <bpmn2:scriptTask id="_41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78" name="Memberid" scriptFormat="http://www.java.com/java">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Memberid]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_01A6CF79-D8D7-4B0C-9770-E189680A5A40</bpmn2:incoming>
+      <bpmn2:outgoing>_CEB45200-EDC9-4793-B16E-AAF56482763E</bpmn2:outgoing>
+      <bpmn2:script><![CDATA[org.json.JSONObject messageId = new org.json.JSONObject();
+messageId.put("internetmessageID", 
+    "AAMkAGQ1OWUyMjc1LThhYzYtNGFlZi04Yjc3LWY5OGM5MDJkMzU3YQBGAAAAAAAWloQmE9r8T5dWjoetQW2oBwDzoEy0DEJASYdXch_GtDEhAAAAAAEMAADzoEy0DEJASYdXch_GtDEhAAAEdxEZAAA="
+);
+
+// messageId.put("internetmessageID", 
+//     "A1LThhYzYtNGFlZi04Yjc3LWY5OGM5MDJkMzU3YQBGAAAAAAAWloQmE9r8T5dWjoetQW2oBwDzoEy0DEJASYdXch_GtDEhAAAAAAEMAADzoEy0DEJASYdXch_GtDEhAAAEdxEZAAA="
+// );
+
+kcontext.setVariable("messageIdBody", messageId.toString());
+
+kcontext.setVariable("getSingleEmailUrl", 
+    "https://income-travel-claim.neutrinos-apps.com/income-email-api/email/single-email"
+);
+]]></bpmn2:script>
+    </bpmn2:scriptTask>
+    <bpmn2:endEvent id="_4B59C816-9BA4-45FA-98A0-8CECA200B52C">
+      <bpmn2:incoming>_5D7F9FDA-8340-4D36-B567-36E075329C0B</bpmn2:incoming>
+    </bpmn2:endEvent>
+    <bpmn2:task id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE" drools:taskName="Rest" name="Rest - caseService
+Token">
+      <bpmn2:documentation id="_VzOBTNgoEfC3ZfmXilRbVA"><![CDATA[jbpm-workitems-rest/index.html]]></bpmn2:documentation>
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rest - caseService
+Token]]></drools:metaValue>
+        </drools:metaData>
+        <drools:onEntry-script scriptFormat="http://www.java.com/java">
+          <drools:script><![CDATA[String clientId = java.net.URLEncoder.encode("n08EqyOpxbNOP52HZRK7Y", "UTF-8");
+String clientSecret = java.net.URLEncoder.encode("kwXg0qHFfhPLWyIQ6_UWcabGx4I9RMRBVgvfLxgH31fRKSPmXi-dQgoWOJx4gO8n_VE6Kef6HSCo1R8H7fwIYA", "UTF-8");
+String grantType = java.net.URLEncoder.encode("client_credentials", "UTF-8");
+
+StringBuilder tokenBodyVar = new StringBuilder();
+tokenBodyVar.append("client_id=").append(clientId);
+tokenBodyVar.append("&client_secret=").append(clientSecret);
+tokenBodyVar.append("&grant_type=").append(grantType);
+
+kcontext.setVariable("tokenUrl", "https://sandboxv2-ids.neutrinos-apps.com/token");
+kcontext.setVariable("tokenBody", tokenBodyVar.toString());
+kcontext.setVariable("tokenHeaders", "Content-Type: application/x-www-form-urlencoded");
+]]></drools:script>
+        </drools:onEntry-script>
+        <drools:onExit-script scriptFormat="http://www.java.com/java">
+          <drools:script><![CDATA[String json = (String) kcontext.getVariable("tokenResponse");
+
+com.fasterxml.jackson.databind.ObjectMapper tokenMapper =
+    new com.fasterxml.jackson.databind.ObjectMapper();
+
+java.util.Map<String, Object> data =
+    tokenMapper.readValue(json, java.util.Map.class);
+
+String accessToken = (String) data.get("access_token");
+
+// kcontext.setVariable("cidVar", kcontext.getVariable("cid"));
+
+kcontext.setVariable("token", accessToken);
+System.out.println("Token extracted: " + accessToken);]]></drools:script>
+        </drools:onExit-script>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_7BE49646-3624-4B7B-9420-B8C2240417FB</bpmn2:incoming>
+      <bpmn2:outgoing>_CB00741F-6AE9-493E-92A6-4A42DBF1302B</bpmn2:outgoing>
+      <bpmn2:ioSpecification id="_VzOBTdgoEfC3ZfmXilRbVA">
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentDataInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentDataInputXItem" name="ContentData"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_UrlInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_UrlInputXItem" name="Url"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeInputXItem" name="ContentType"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_MethodInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_MethodInputXItem" name="Method"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_HeadersInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_HeadersInputXItem" name="Headers"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptCharsetInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptCharsetInputXItem" name="AcceptCharset"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptHeaderInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptHeaderInputXItem" name="AcceptHeader"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthTypeInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthTypeInputXItem" name="AuthType"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthUrlInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthUrlInputXItem" name="AuthUrl"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ConnectTimeoutInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ConnectTimeoutInputXItem" name="ConnectTimeout"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeCharsetInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeCharsetInputXItem" name="ContentTypeCharset"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_HandleResponseErrorsInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_HandleResponseErrorsInputXItem" name="HandleResponseErrors"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_PasswordInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_PasswordInputXItem" name="Password"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ReadTimeoutInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ReadTimeoutInputXItem" name="ReadTimeout"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultClassInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultClassInputXItem" name="ResultClass"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_UsernameInputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_UsernameInputXItem" name="Username"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_RetryOnErrorInputX" drools:dtype="Integer" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_RetryOnErrorInputXItem" name="RetryOnError"/>
+        <bpmn2:dataInput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_TaskNameInputX" drools:dtype="Object" name="TaskName"/>
+        <bpmn2:dataOutput id="_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultOutputX" drools:dtype="String" itemSubjectRef="__B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultOutputXItem" name="Result"/>
+        <bpmn2:inputSet id="_VzOBTtgoEfC3ZfmXilRbVA">
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentDataInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_UrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_MethodInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_HeadersInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AcceptHeaderInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_AuthUrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ConnectTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_HandleResponseErrorsInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_PasswordInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ReadTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultClassInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_UsernameInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_RetryOnErrorInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_TaskNameInputX</bpmn2:dataInputRefs>
+        </bpmn2:inputSet>
+        <bpmn2:outputSet id="_VzOBT9goEfC3ZfmXilRbVA">
+          <bpmn2:dataOutputRefs>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultOutputX</bpmn2:dataOutputRefs>
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:dataInputAssociation id="_VzOBUNgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>tokenBody</bpmn2:sourceRef>
+        <bpmn2:targetRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentDataInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBUdgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>tokenUrl</bpmn2:sourceRef>
+        <bpmn2:targetRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_UrlInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBUtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBU9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBVNgoEfC3ZfmXilRbVA"><![CDATA[application/x-www-form-urlencoded]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBVdgoEfC3ZfmXilRbVA">_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ContentTypeInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBVtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_MethodInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBV9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBWNgoEfC3ZfmXilRbVA"><![CDATA[POST]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBWdgoEfC3ZfmXilRbVA">_B4188750-B82A-4EAF-9A29-AF44286CFBFE_MethodInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBWtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_RetryOnErrorInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBW9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBXNgoEfC3ZfmXilRbVA"><![CDATA[3]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBXdgoEfC3ZfmXilRbVA">_B4188750-B82A-4EAF-9A29-AF44286CFBFE_RetryOnErrorInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBXtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_TaskNameInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBX9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBYNgoEfC3ZfmXilRbVA"><![CDATA[Rest]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBYdgoEfC3ZfmXilRbVA">_B4188750-B82A-4EAF-9A29-AF44286CFBFE_TaskNameInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataOutputAssociation id="_VzOBYtgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>_B4188750-B82A-4EAF-9A29-AF44286CFBFE_ResultOutputX</bpmn2:sourceRef>
+        <bpmn2:targetRef>tokenResponse</bpmn2:targetRef>
+      </bpmn2:dataOutputAssociation>
+    </bpmn2:task>
+    <bpmn2:endEvent id="_3E8C7BE5-4530-4D97-B188-B494A7A17A12">
+      <bpmn2:incoming>_5D595E6D-5FE6-4659-871E-0A54C3B256D3</bpmn2:incoming>
+    </bpmn2:endEvent>
+    <bpmn2:callActivity id="_C10C1865-47B8-429A-B41D-CF398A2B9076" drools:independent="false" drools:waitForCompletion="true" name="New-Claims Sub-process" calledElement="Travel-Claims-POC.new-claim-subprocess">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[New-Claims Sub-process]]></drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="customAbortParent">
+          <drools:metaValue><![CDATA[false]]></drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_8F8BEE37-29B4-4AD1-B55F-E985724B2EBD</bpmn2:incoming>
+      <bpmn2:outgoing>_5D7F9FDA-8340-4D36-B567-36E075329C0B</bpmn2:outgoing>
+    </bpmn2:callActivity>
+    <bpmn2:task id="_AA18874C-4E3B-452B-953A-50BD625544E0" drools:taskName="Rest" name="Rest - update
+CaseData">
+      <bpmn2:documentation id="_VzOBY9goEfC3ZfmXilRbVA"><![CDATA[jbpm-workitems-rest/index.html]]></bpmn2:documentation>
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue><![CDATA[Rest - update
+CaseData]]></drools:metaValue>
+        </drools:metaData>
+        <drools:onEntry-script scriptFormat="http://www.java.com/java">
+          <drools:script><![CDATA[// String accessToken = (String) kcontext.getVariable("token");
+// String headers = "Authorization=Bearer " + accessToken;
+ 
+// org.json.JSONObject requestBody = new org.json.JSONObject();
+// requestBody.put("cid", (Integer)kcontext.getVariable("cid"));
+
+// String caseDataStr = (String) kcontext.getVariable("getSingleEmailResponse");
+// org.json.JSONObject caseDataJson = new org.json.JSONObject(caseDataStr);
+// requestBody.put("caseData", caseDataJson);
+
+// kcontext.setVariable("updateCaseDataBody", requestBody.toString());
+// kcontext.setVariable("updateCaseDataUrl",
+//     "https://sandbox-beta.neutrinos-apps.com/caseservice/case/instance/update-data");
+// kcontext.setVariable("updateCaseDataHeaders", headers);
+
+
+String accessToken = (String) kcontext.getVariable("token");
+String headers = "Authorization=Bearer " + accessToken;
+
+org.json.JSONObject requestBody = new org.json.JSONObject();
+
+requestBody.put("cid", (Integer) kcontext.getVariable("cid"));
+
+String emailResponseStr = (String) kcontext.getVariable("getSingleEmailResponse");
+org.json.JSONObject emailResponseJson = new org.json.JSONObject(emailResponseStr);
+
+org.json.JSONObject caseDataJson = new org.json.JSONObject();
+caseDataJson.put("emailData", emailResponseJson);
+
+requestBody.put("caseData", caseDataJson);
+
+kcontext.setVariable("updateCaseDataBody", requestBody.toString());
+kcontext.setVariable("updateCaseDataUrl",
+    "https://sandbox-beta.neutrinos-apps.com/caseservice/case/instance/update-data");
+kcontext.setVariable("updateCaseDataHeaders", headers);
+]]></drools:script>
+        </drools:onEntry-script>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_CB00741F-6AE9-493E-92A6-4A42DBF1302B</bpmn2:incoming>
+      <bpmn2:outgoing>_528B44A7-7FD0-48C4-BC64-1DBCB2B650F8</bpmn2:outgoing>
+      <bpmn2:ioSpecification id="_VzOBZNgoEfC3ZfmXilRbVA">
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeInputXItem" name="ContentType"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_HandleResponseErrorsInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_HandleResponseErrorsInputXItem" name="HandleResponseErrors"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_MethodInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_MethodInputXItem" name="Method"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_UrlInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_UrlInputXItem" name="Url"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ContentDataInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ContentDataInputXItem" name="ContentData"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_HeadersInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_HeadersInputXItem" name="Headers"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_AuthTypeInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_AuthTypeInputXItem" name="AuthType"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_AcceptCharsetInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_AcceptCharsetInputXItem" name="AcceptCharset"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_AcceptHeaderInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_AcceptHeaderInputXItem" name="AcceptHeader"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_AuthUrlInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_AuthUrlInputXItem" name="AuthUrl"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ConnectTimeoutInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ConnectTimeoutInputXItem" name="ConnectTimeout"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeCharsetInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeCharsetInputXItem" name="ContentTypeCharset"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_PasswordInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_PasswordInputXItem" name="Password"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ReadTimeoutInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ReadTimeoutInputXItem" name="ReadTimeout"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ResultClassInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ResultClassInputXItem" name="ResultClass"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_UsernameInputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_UsernameInputXItem" name="Username"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_RetryOnErrorInputX" drools:dtype="Integer" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_RetryOnErrorInputXItem" name="RetryOnError"/>
+        <bpmn2:dataInput id="_AA18874C-4E3B-452B-953A-50BD625544E0_TaskNameInputX" drools:dtype="Object" name="TaskName"/>
+        <bpmn2:dataOutput id="_AA18874C-4E3B-452B-953A-50BD625544E0_ResultOutputX" drools:dtype="String" itemSubjectRef="__AA18874C-4E3B-452B-953A-50BD625544E0_ResultOutputXItem" name="Result"/>
+        <bpmn2:inputSet id="_VzOBZdgoEfC3ZfmXilRbVA">
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_HandleResponseErrorsInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_MethodInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_UrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ContentDataInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_HeadersInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_AuthTypeInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_AcceptCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_AcceptHeaderInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_AuthUrlInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ConnectTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeCharsetInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_PasswordInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ReadTimeoutInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ResultClassInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_UsernameInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_RetryOnErrorInputX</bpmn2:dataInputRefs>
+          <bpmn2:dataInputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_TaskNameInputX</bpmn2:dataInputRefs>
+        </bpmn2:inputSet>
+        <bpmn2:outputSet id="_VzOBZtgoEfC3ZfmXilRbVA">
+          <bpmn2:dataOutputRefs>_AA18874C-4E3B-452B-953A-50BD625544E0_ResultOutputX</bpmn2:dataOutputRefs>
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:dataInputAssociation id="_VzOBZ9goEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBaNgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBadgoEfC3ZfmXilRbVA"><![CDATA[application/json]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBatgoEfC3ZfmXilRbVA">_AA18874C-4E3B-452B-953A-50BD625544E0_ContentTypeInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBa9goEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_HandleResponseErrorsInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBbNgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBbdgoEfC3ZfmXilRbVA"><![CDATA[true]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBbtgoEfC3ZfmXilRbVA">_AA18874C-4E3B-452B-953A-50BD625544E0_HandleResponseErrorsInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBb9goEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_MethodInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBcNgoEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBcdgoEfC3ZfmXilRbVA"><![CDATA[POST]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBctgoEfC3ZfmXilRbVA">_AA18874C-4E3B-452B-953A-50BD625544E0_MethodInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBc9goEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>updateCaseDataUrl</bpmn2:sourceRef>
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_UrlInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBdNgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>updateCaseDataBody</bpmn2:sourceRef>
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_ContentDataInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBddgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>updateCaseDataHeaders</bpmn2:sourceRef>
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_HeadersInputX</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBdtgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_RetryOnErrorInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBd9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBeNgoEfC3ZfmXilRbVA"><![CDATA[3]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBedgoEfC3ZfmXilRbVA">_AA18874C-4E3B-452B-953A-50BD625544E0_RetryOnErrorInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataInputAssociation id="_VzOBetgoEfC3ZfmXilRbVA">
+        <bpmn2:targetRef>_AA18874C-4E3B-452B-953A-50BD625544E0_TaskNameInputX</bpmn2:targetRef>
+        <bpmn2:assignment id="_VzOBe9goEfC3ZfmXilRbVA">
+          <bpmn2:from xsi:type="bpmn2:tFormalExpression" id="_VzOBfNgoEfC3ZfmXilRbVA"><![CDATA[Rest]]></bpmn2:from>
+          <bpmn2:to xsi:type="bpmn2:tFormalExpression" id="_VzOBfdgoEfC3ZfmXilRbVA">_AA18874C-4E3B-452B-953A-50BD625544E0_TaskNameInputX</bpmn2:to>
+        </bpmn2:assignment>
+      </bpmn2:dataInputAssociation>
+      <bpmn2:dataOutputAssociation id="_VzOBftgoEfC3ZfmXilRbVA">
+        <bpmn2:sourceRef>_AA18874C-4E3B-452B-953A-50BD625544E0_ResultOutputX</bpmn2:sourceRef>
+        <bpmn2:targetRef>updateCaseDataResponse</bpmn2:targetRef>
+      </bpmn2:dataOutputAssociation>
+    </bpmn2:task>
+    <bpmn2:startEvent id="_842F3D33-BA56-447B-96B6-3E7A2F5B496E">
+      <bpmn2:outgoing>_01A6CF79-D8D7-4B0C-9770-E189680A5A40</bpmn2:outgoing>
+    </bpmn2:startEvent>
+  </bpmn2:process>
+  <bpmndi:BPMNDiagram id="_VzOBf9goEfC3ZfmXilRbVA">
+    <bpmndi:BPMNPlane id="_VzOBgNgoEfC3ZfmXilRbVA" bpmnElement="Travel-Claims-POC.travel-main">
+      <bpmndi:BPMNShape id="shape__842F3D33-BA56-447B-96B6-3E7A2F5B496E" bpmnElement="_842F3D33-BA56-447B-96B6-3E7A2F5B496E">
+        <dc:Bounds height="56.0" width="56.0" x="164.0" y="378.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__AA18874C-4E3B-452B-953A-50BD625544E0" bpmnElement="_AA18874C-4E3B-452B-953A-50BD625544E0">
+        <dc:Bounds height="102.0" width="154.0" x="1125.0" y="354.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__C10C1865-47B8-429A-B41D-CF398A2B9076" bpmnElement="_C10C1865-47B8-429A-B41D-CF398A2B9076">
+        <dc:Bounds height="101.0" width="153.0" x="1881.0" y="354.5"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__3E8C7BE5-4530-4D97-B188-B494A7A17A12" bpmnElement="_3E8C7BE5-4530-4D97-B188-B494A7A17A12">
+        <dc:Bounds height="56.0" width="56.0" x="2114.0" y="162.5"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__B4188750-B82A-4EAF-9A29-AF44286CFBFE" bpmnElement="_B4188750-B82A-4EAF-9A29-AF44286CFBFE">
+        <dc:Bounds height="102.0" width="154.0" x="873.0" y="355.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__4B59C816-9BA4-45FA-98A0-8CECA200B52C" bpmnElement="_4B59C816-9BA4-45FA-98A0-8CECA200B52C">
+        <dc:Bounds height="56.0" width="56.0" x="2114.0" y="377.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78" bpmnElement="_41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78">
+        <dc:Bounds height="102.0" width="154.0" x="260.0" y="354.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__E9FF628A-BA77-41B6-ADEC-1FB921A51436" bpmnElement="_E9FF628A-BA77-41B6-ADEC-1FB921A51436">
+        <dc:Bounds height="102.0" width="154.0" x="1350.0" y="354.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D" bpmnElement="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D">
+        <dc:Bounds height="102.0" width="154.0" x="612.0" y="355.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__AF79C025-0298-4215-86AD-BE373ECAF35C" bpmnElement="_AF79C025-0298-4215-86AD-BE373ECAF35C">
+        <dc:Bounds height="102.0" width="154.0" x="1562.0" y="354.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__926178FD-C1A1-4231-8276-092A5D052086" bpmnElement="_926178FD-C1A1-4231-8276-092A5D052086">
+        <dc:Bounds height="56.0" width="56.0" x="1754.0" y="377.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__C6F0276D-171D-498E-B5C1-7FFACDDBF239" bpmnElement="_C6F0276D-171D-498E-B5C1-7FFACDDBF239">
+        <dc:Bounds height="101.0" width="153.0" x="1885.5" y="140.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__75D5C893-47FA-411E-81D2-E51510022CC3" bpmnElement="_75D5C893-47FA-411E-81D2-E51510022CC3">
+        <dc:Bounds height="56.0" width="56.0" x="2114.0" y="602.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__1395E4C8-BB93-435E-9AD1-24DCA36DEBB7" bpmnElement="_1395E4C8-BB93-435E-9AD1-24DCA36DEBB7">
+        <dc:Bounds height="56.0" width="56.0" x="494.0" y="377.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__E4BED2A1-85F3-42B5-82C9-37E42C227464" bpmnElement="_E4BED2A1-85F3-42B5-82C9-37E42C227464">
+        <dc:Bounds height="101.0" width="153.0" x="1881.0" y="580.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge_shape__842F3D33-BA56-447B-96B6-3E7A2F5B496E_to_shape__41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78" bpmnElement="_01A6CF79-D8D7-4B0C-9770-E189680A5A40">
+        <di:waypoint xsi:type="dc:Point" x="192.0" y="406.0"/>
+        <di:waypoint xsi:type="dc:Point" x="260.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__B4188750-B82A-4EAF-9A29-AF44286CFBFE_to_shape__AA18874C-4E3B-452B-953A-50BD625544E0" bpmnElement="_CB00741F-6AE9-493E-92A6-4A42DBF1302B">
+        <di:waypoint xsi:type="dc:Point" x="950.0" y="406.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1125.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__AA18874C-4E3B-452B-953A-50BD625544E0_to_shape__E9FF628A-BA77-41B6-ADEC-1FB921A51436" bpmnElement="_528B44A7-7FD0-48C4-BC64-1DBCB2B650F8">
+        <di:waypoint xsi:type="dc:Point" x="1202.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1350.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__926178FD-C1A1-4231-8276-092A5D052086_to_shape__C10C1865-47B8-429A-B41D-CF398A2B9076" bpmnElement="_8F8BEE37-29B4-4AD1-B55F-E985724B2EBD">
+        <di:waypoint xsi:type="dc:Point" x="1782.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1881.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__C10C1865-47B8-429A-B41D-CF398A2B9076_to_shape__4B59C816-9BA4-45FA-98A0-8CECA200B52C" bpmnElement="_5D7F9FDA-8340-4D36-B567-36E075329C0B">
+        <di:waypoint xsi:type="dc:Point" x="2034.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="2114.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__C6F0276D-171D-498E-B5C1-7FFACDDBF239_to_shape__3E8C7BE5-4530-4D97-B188-B494A7A17A12" bpmnElement="_5D595E6D-5FE6-4659-871E-0A54C3B256D3">
+        <di:waypoint xsi:type="dc:Point" x="2038.5" y="190.5"/>
+        <di:waypoint xsi:type="dc:Point" x="2114.0" y="190.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D_to_shape__B4188750-B82A-4EAF-9A29-AF44286CFBFE" bpmnElement="_7BE49646-3624-4B7B-9420-B8C2240417FB">
+        <di:waypoint xsi:type="dc:Point" x="766.0" y="406.0"/>
+        <di:waypoint xsi:type="dc:Point" x="873.0" y="406.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78_to_shape__1395E4C8-BB93-435E-9AD1-24DCA36DEBB7" bpmnElement="_CEB45200-EDC9-4793-B16E-AAF56482763E">
+        <di:waypoint xsi:type="dc:Point" x="414.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="494.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__E9FF628A-BA77-41B6-ADEC-1FB921A51436_to_shape__AF79C025-0298-4215-86AD-BE373ECAF35C" bpmnElement="_A5004D3A-3A9C-4DC5-B5C5-C68923EC479C">
+        <di:waypoint xsi:type="dc:Point" x="1427.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1562.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__1395E4C8-BB93-435E-9AD1-24DCA36DEBB7_to_shape__D3510C25-AD7E-4131-8AE6-27FB5BBACC9D" bpmnElement="_9A9A23B9-09E7-4F69-A181-BF8059074E1E">
+        <di:waypoint xsi:type="dc:Point" x="522.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="612.0" y="406.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__AF79C025-0298-4215-86AD-BE373ECAF35C_to_shape__926178FD-C1A1-4231-8276-092A5D052086" bpmnElement="_28306E2A-C329-433C-AB8E-3F7CE7DCB61A">
+        <di:waypoint xsi:type="dc:Point" x="1639.0" y="405.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1754.0" y="405.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__926178FD-C1A1-4231-8276-092A5D052086_to_shape__E4BED2A1-85F3-42B5-82C9-37E42C227464" bpmnElement="_71261340-3C5B-416F-9FDB-9DD34DF37556">
+        <di:waypoint xsi:type="dc:Point" x="1782.0" y="433.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1782.0" y="630.5"/>
+        <di:waypoint xsi:type="dc:Point" x="1881.0" y="630.5"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__926178FD-C1A1-4231-8276-092A5D052086_to_shape__C6F0276D-171D-498E-B5C1-7FFACDDBF239" bpmnElement="_83106C90-BC17-44F2-B327-B046E159FF15">
+        <di:waypoint xsi:type="dc:Point" x="1782.0" y="377.0"/>
+        <di:waypoint xsi:type="dc:Point" x="1782.0" y="190.5"/>
+        <di:waypoint xsi:type="dc:Point" x="1962.0" y="241.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge_shape__E4BED2A1-85F3-42B5-82C9-37E42C227464_to_shape__75D5C893-47FA-411E-81D2-E51510022CC3" bpmnElement="_FEF31003-77E2-4AA0-86AA-2E00D1175F4B">
+        <di:waypoint xsi:type="dc:Point" x="2034.0" y="630.5"/>
+        <di:waypoint xsi:type="dc:Point" x="2114.0" y="630.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmn2:relationship id="_VzOBgdgoEfC3ZfmXilRbVA" type="BPSimData">
+    <bpmn2:extensionElements>
+      <bpsim:BPSimData>
+        <bpsim:Scenario xsi:type="bpsim:Scenario" id="default" name="Simulationscenario">
+          <bpsim:ScenarioParameters xsi:type="bpsim:ScenarioParameters"/>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_842F3D33-BA56-447B-96B6-3E7A2F5B496E" id="_VzOBgtgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_AA18874C-4E3B-452B-953A-50BD625544E0" id="_VzOBg9goEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_C10C1865-47B8-429A-B41D-CF398A2B9076" id="_VzOBhNgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_B4188750-B82A-4EAF-9A29-AF44286CFBFE" id="_VzOBhdgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_41A94ECC-4F90-4E2C-A2D1-0CC4DEE14C78" id="_VzOBhtgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_E9FF628A-BA77-41B6-ADEC-1FB921A51436" id="_VzOBh9goEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_D3510C25-AD7E-4131-8AE6-27FB5BBACC9D" id="_VzOBiNgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_AF79C025-0298-4215-86AD-BE373ECAF35C" id="_VzOBidgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_C6F0276D-171D-498E-B5C1-7FFACDDBF239" id="_VzOBitgoEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters xsi:type="bpsim:ElementParameters" elementRef="_E4BED2A1-85F3-42B5-82C9-37E42C227464" id="_VzOBi9goEfC3ZfmXilRbVA">
+            <bpsim:TimeParameters xsi:type="bpsim:TimeParameters">
+              <bpsim:ProcessingTime xsi:type="bpsim:Parameter">
+                <bpsim:NormalDistribution mean="0.0" standardDeviation="0.0"/>
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters xsi:type="bpsim:ResourceParameters">
+              <bpsim:Availability xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Availability>
+              <bpsim:Quantity xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters xsi:type="bpsim:CostParameters">
+              <bpsim:UnitCost xsi:type="bpsim:Parameter">
+                <bpsim:FloatingParameter value="0.0"/>
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+        </bpsim:Scenario>
+      </bpsim:BPSimData>
+    </bpmn2:extensionElements>
+    <bpmn2:source>_VzOBENgoEfC3ZfmXilRbVA</bpmn2:source>
+    <bpmn2:target>_VzOBENgoEfC3ZfmXilRbVA</bpmn2:target>
+  </bpmn2:relationship>
+</bpmn2:definitions>
